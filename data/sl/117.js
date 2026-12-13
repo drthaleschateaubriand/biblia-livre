@@ -1,0 +1,1 @@
+window.BL_CAP=window.BL_CAP||{};window.BL_CAP["sl/117"]={"livro":"sl","nome":"Salmos","capitulo":117,"versiculos":2,"itens":[{"verse":"1","text":"Louvai ao SENHOR, todas as nações; celebrai a ele, todos os povos.","paragrafo":true},{"verse":"2","text":"Porque sua bondade prevaleceu sobre nós, e a fidelidade do SENHOR dura para sempre. Aleluia!","paragrafo":true}],"notas":[]};
