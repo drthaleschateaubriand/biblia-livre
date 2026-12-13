@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Bíblia Livre (BLIVRE) para leitura, com busca e marcadores.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Bíblia Livre</title>
+<link rel="stylesheet" href="estilo.css">
+<script>
+(function(){try{var t=localStorage.getItem("blivre.theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
+</head>
+<body>
+<header class="topo">
+  <div class="topo-in">
+    <a class="marca" href="#" id="bHome">Bíblia Livre <span class="pill">BLIVRE</span></a>
+    <button class="btn sel" id="bSel" title="Escolher livro e capítulo">📖 <span id="selTxt">Livros</span> ▾</button>
+    <span class="esp"></span>
+    <button class="btn" id="bContinuar" title="Continuar de onde parei">🔖 <span class="rot">Continuar</span></button>
+    <button class="btn ico" id="bMarcadores" title="Marcadores" aria-label="Marcadores">📑</button>
+    <button class="btn ico" id="bBusca" title="Buscar" aria-label="Buscar">🔍</button>
+    <button class="btn ico" id="bMenos" title="Diminuir letra" aria-label="Diminuir letra">A−</button>
+    <button class="btn ico" id="bMais" title="Aumentar letra" aria-label="Aumentar letra">A+</button>
+    <button class="btn ico" id="bTema" title="Modo escuro" aria-label="Alternar tema">🌙</button>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="leitor" id="leitor">
+    <div class="cab-cap">
+      <div class="test" id="testamento"></div>
+      <h1 id="tituloCap"></h1>
+      <div class="contagem" id="contagem"></div>
+    </div>
+    <article class="texto" id="texto" aria-label="Texto bíblico"></article>
+    <details class="notas" id="notas" hidden><summary></summary><div id="notasLista"></div></details>
+    <div class="dica">Toque em um versículo para marcar com a fita.</div>
+    <nav class="nav-cap">
+      <button class="btn" id="bAnt">← Anterior</button>
+      <button class="btn" id="bProx">Próximo →</button>
+    </nav>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div><b>Bíblia Livre (BLIVRE)</b></div>
+  <div>Todas as Escrituras em português citadas são da Bíblia Livre (BLIVRE), Copyright © Diego Santos, Mario Sérgio e Marco Teles,
+  <a href="https://sites.google.com/site/biblialivre/" rel="noopener">sites.google.com/site/biblialivre</a> — fevereiro de 2018.
+  Texto-fonte: Novo Testamento Nestle 1904 (<a href="https://github.com/blivre/BibliaLivre" rel="noopener">github.com/blivre/BibliaLivre</a>, versão 2018.2.0).<br>
+  Licença <a href="https://creativecommons.org/licenses/by/3.0/br/" rel="noopener">Creative Commons Atribuição 3.0 Brasil</a>. Reprodução permitida com atribuição.</div>
+</footer>
+
+<div class="modal" id="mSel" role="dialog" aria-modal="true">
+  <div class="folha">
+    <div class="folha-hd">
+      <div class="abas"><button class="btn aba ativa" data-t="AT">Antigo Testamento</button><button class="btn aba" data-t="NT">Novo Testamento</button></div>
+      <span class="esp"></span><button class="btn" data-fechar>Fechar</button>
+    </div>
+    <div class="folha-bd" id="selCorpo"></div>
+  </div>
+</div>
+
+<div class="modal" id="mBusca" role="dialog" aria-modal="true">
+  <div class="folha">
+    <div class="folha-hd"><input type="search" id="qBusca" placeholder="Palavra ou referência (ex.: Jo 3:16)" autocomplete="off"><button class="btn" data-fechar>Fechar</button></div>
+    <div class="folha-bd" id="buscaCorpo"><div class="aviso">Digite uma palavra ou frase. A busca ignora acentos e maiúsculas.</div></div>
+  </div>
+</div>
+
+<div class="modal" id="mMarc" role="dialog" aria-modal="true">
+  <div class="folha">
+    <div class="folha-hd"><b class="folha-tit">📑 Meus marcadores</b><span class="esp"></span><button class="btn" data-fechar>Fechar</button></div>
+    <div class="folha-bd" id="marcCorpo"></div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="data/index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
